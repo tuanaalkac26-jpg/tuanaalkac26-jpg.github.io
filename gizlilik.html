@@ -40,14 +40,13 @@
   <p>Bu verileri istediğin zaman uygulama içinden silebilirsin (bkz. <a href="/hesap-silme">Hesap ve Veri Silme</a>). Uygulamayı kaldırdığında da telefonundan silinir. Telefonunda Android'in otomatik yedeklemesi açıksa, uygulama verileri Google hesabının cihaz yedeğine dahil edilebilir; bu yedek Google tarafından tutulur ve Android ayarlarından yönetilir.</p>
 
   <h2>3. AI Öğretmen (yapay zekâ ile soru çözümü)</h2>
-  <p><strong>Şu anki sürüm:</strong> AI Öğretmen önizleme modundadır. Uygulamaya gömülü örnek cevaplar gösterir; yazdığın soru ve eklediğin fotoğraf telefonundan dışarı <strong>gönderilmez</strong>, hesap ya da kimlik oluşturulmaz.</p>
-  <p><strong>Çevrimiçi sürüm açıldığında</strong> (ileride bir uygulama güncellemesiyle; ilk kullanımda ayrıca onayın istenir) AI Öğretmen'i kullandığında:</p>
+  <p>AI Öğretmen'i ilk kullandığında ayrıca onayın istenir. Onay verip AI Öğretmen'i kullandığında:</p>
   <ul>
-    <li><strong>Anonim kullanıcı kimliği:</strong> Günlük soru hakkını sayabilmek için Google Firebase Authentication ile rastgele, anonim bir kimlik oluşturulur. Bu kimlik adını, e-postanı ya da telefon numaranı içermez. Firebase, hizmeti güvenle sunmak için bağlantı sırasında IP adresi gibi teknik bilgileri işleyebilir.</li>
-    <li><strong>Soru ve fotoğraf:</strong> Yazdığın soru ve eklediğin fotoğraf, cevap üretilmesi için sunucumuz (Google Cloud Functions, Avrupa bölgesi) aracılığıyla Google'ın Gemini yapay zekâ hizmetine iletilir. Sunucumuz soru metnini ve fotoğrafı <strong>saklamaz</strong>; hata kayıtlarına yalnızca hatanın türü yazılır.</li>
-    <li><strong>Kullanım sayaçları:</strong> Anonim kimliğinle ilişkili olarak günlük soru sayın, kullanılan işlem miktarı (token) ve sorunun ait olduğu ders adı saklanır. Bunlar soru hakkını, kötüye kullanımı önlemeyi ve hizmet maliyetini yönetmek için kullanılır.</li>
+    <li><strong>Kurulum kimliği:</strong> Günlük soru hakkını sayabilmek için uygulama, telefonunda rastgele bir kurulum kimliği üretir. Bu kimlik adını, e-postanı, telefon numaranı ya da cihazının donanım kimliğini içermez; "Tüm verileri sil" ile silinir.</li>
+    <li><strong>Soru ve fotoğraf:</strong> Yazdığın soru ve eklediğin fotoğraf, cevap üretilmesi için sunucumuz (Cloudflare Workers) aracılığıyla Google'ın Gemini yapay zekâ hizmetine iletilir. Sunucumuz soru metnini ve fotoğrafı <strong>saklamaz</strong>; hata kayıtlarına yalnızca hatanın türü yazılır.</li>
+    <li><strong>Kullanım sayaçları ve IP adresi:</strong> Kurulum kimliğinle ilişkili olarak günlük soru sayın saklanır. Kötüye kullanımı önlemek için bağlantının IP adresi, o günün soru sayısını tutmak amacıyla kullanılır. Bunlar soru hakkını ve hizmetin herkes için çalışmasını sağlamak içindir.</li>
     <li><strong>Google'ın işlemesi:</strong> Gemini hizmetine iletilen içerik Google'ın <a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Gemini API Ek Hizmet Şartları</a> ve <a href="https://policies.google.com/privacy" rel="noopener">Gizlilik Politikası</a> kapsamında işlenir. Hizmetin ücretsiz kademesinde Google bu içerikleri ürünlerini geliştirmek için kullanabilir ve içerikler insanlar tarafından incelenebilir. Bu nedenle AI Öğretmen'e kişisel bilgi (ad, telefon, adres, kimlik numarası vb.) ya da kişisel bilgi içeren fotoğraf <strong>göndermemeni</strong> rica ederiz.</li>
-    <li><strong>Bildirimler:</strong> Bir cevabı "Bildir" ile işaretlediğinde; soru metni, cevap metni, seçtiğin sebep ve notun anonim kimliğinle birlikte, cevap kalitesini incelemek için saklanır (fotoğraf gönderilmez).</li>
+    <li><strong>Bildirimler:</strong> Bir cevabı "Bildir" ile işaretlediğinde; soru metni, cevap metni, seçtiğin sebep ve notun kurulum kimliğinle birlikte, cevap kalitesini incelemek için saklanır (fotoğraf gönderilmez).</li>
     <li>Yapay zekâ cevapları hatalı olabilir; uygulama içinden uygunsuz ya da hatalı cevabı bildirebilirsin.</li>
   </ul>
 
@@ -58,27 +57,27 @@
   <ul>
     <li><strong>Bildirim izni:</strong> Yalnızca günlük çalışma hatırlatmasını açtığında istenir. Hatırlatmalar telefonunda planlanır; sunucudan bildirim verisi gönderilmez.</li>
     <li><strong>Fotoğraf:</strong> AI Öğretmen'e fotoğraf eklemek istediğinde Android'in fotoğraf seçicisi ya da kamera uygulaması açılır; uygulama galerinin tamamına erişim izni istemez.</li>
-    <li><strong>İnternet:</strong> Google Play satın almaları ve (açıldığında) çevrimiçi AI Öğretmen için kullanılır.</li>
+    <li><strong>İnternet:</strong> Google Play satın almaları ve AI Öğretmen için kullanılır.</li>
   </ul>
 
   <h2>6. Paylaşım</h2>
-  <p>Verilerini satmayız, reklam ya da pazarlama amacıyla paylaşmayız. Uygulamada reklam ve analitik/izleme araçları bulunmaz. Satın almalar ve (açıldığında) çevrimiçi AI Öğretmen için şu hizmet sağlayıcılar, bizim adımıza veri işler:</p>
+  <p>Verilerini satmayız, reklam ya da pazarlama amacıyla paylaşmayız. Uygulamada reklam ve analitik/izleme araçları bulunmaz. Satın almalar ve AI Öğretmen için şu hizmet sağlayıcılar veri işler:</p>
   <table>
     <tr><th>Hizmet</th><th>Amaç</th><th>İşlenen veri</th></tr>
-    <tr><td>Google Firebase (Authentication, Cloud Functions, Firestore)</td><td>AI Öğretmen için anonim kimlik, soru hakkı ve sunucu</td><td>Anonim kimlik, kullanım sayaçları, soru/fotoğraf (saklanmadan iletilir)</td></tr>
-    <tr><td>Google Gemini API</td><td>Yapay zekâ cevabı üretmek</td><td>Soru metni ve fotoğraf</td></tr>
+    <tr><td>Cloudflare (Workers)</td><td>AI Öğretmen sunucusu ve soru hakkı</td><td>Kurulum kimliği, IP adresi, kullanım sayaçları, bildirilen cevaplar; soru/fotoğraf saklanmadan iletilir</td></tr>
+    <tr><td>Google Gemini API</td><td>Yapay zekâ cevabı üretmek (Google bu içeriği hizmetlerini geliştirmek için de kullanabilir)</td><td>Soru metni ve fotoğraf</td></tr>
     <tr><td>Google Play Faturalandırma</td><td>Abonelik ve satın almalar</td><td>Satın alma bilgileri (Google tarafından)</td></tr>
   </table>
   <p>Yasal bir zorunluluk olması (ör. mahkeme kararı) hâlinde yetkili makamlarla paylaşım yapılabilir.</p>
 
   <h2>7. Güvenlik ve aktarım</h2>
-  <p>Sunucuyla tüm iletişim şifreli (HTTPS/TLS) bağlantı üzerinden yapılır. Sunucu verileri Google Cloud altyapısında, erişimi kurallarla sınırlandırılmış şekilde tutulur. Google'ın hizmetleri nedeniyle veriler Türkiye dışındaki (AB ve ABD dahil) veri merkezlerinde işlenebilir.</p>
+  <p>Sunucuyla tüm iletişim şifreli (HTTPS/TLS) bağlantı üzerinden yapılır. Sunucu verileri Cloudflare altyapısında, yalnızca bizim erişebileceğimiz şekilde tutulur. Cloudflare ve Google'ın hizmetleri nedeniyle veriler Türkiye dışındaki (AB ve ABD dahil) veri merkezlerinde işlenebilir.</p>
 
   <h2>8. Saklama süresi ve silme</h2>
-  <p>Telefonundaki veriler sen silene ya da uygulamayı kaldırana kadar saklanır. (Çevrimiçi AI Öğretmen açıldığında) kullanım sayaçları ve bildirdiğin cevaplar, anonim hesabın silinene kadar saklanır. Uygulama içinden <strong>Profil &gt; Uygulama Ayarları &gt; Tüm verileri sil</strong> seçeneğiyle telefonundaki tüm verileri ve varsa sunucudaki anonim hesabını ve ona bağlı kayıtları silebilirsin. Ayrıntılar: <a href="/hesap-silme">Hesap ve Veri Silme</a>.</p>
+  <p>Telefonundaki veriler sen silene ya da uygulamayı kaldırana kadar saklanır. Günlük kullanım sayaçları ve bildirdiğin cevaplar, sen silene kadar saklanır. Uygulama içinden <strong>Profil &gt; Uygulama Ayarları &gt; Tüm verileri sil</strong> seçeneğiyle telefonundaki tüm verileri ve sunucudaki kurulum kimliğine bağlı sayaçları ve bildirimleri silebilirsin. Ayrıntılar: <a href="/hesap-silme">Hesap ve Veri Silme</a>.</p>
 
   <h2>9. Çocuklar</h2>
-  <p>Uygulama 16 yaş ve üzeri kullanıcılar için tasarlanmıştır ve 13 yaşından küçük çocuklara yönelik değildir. 13 yaşından küçük bir çocuğa ait veri işlendiğini fark edersen bize yaz, silelim.</p>
+  <p>Uygulama <strong>18 yaş ve üzeri</strong> kullanıcılar içindir. 18 yaşından küçük bir kullanıcıya ait veri işlendiğini fark edersen bize yaz, silelim.</p>
 
   <h2>10. Hakların (KVKK ve GDPR)</h2>
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ve geçerli olduğu durumlarda AB Genel Veri Koruma Tüzüğü kapsamında; verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme, işlemeye itiraz etme ve şikâyet hakların vardır. Taleplerini <a href="mailto:tuanaalkac26@gmail.com">tuanaalkac26@gmail.com</a> adresine iletebilirsin; en geç 30 gün içinde yanıtlanır.</p>
